@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 東京・大阪 8日7夜雙城自由行行程規劃</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f4f7fb;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(251, 207, 232, 0.38) 0%, transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(186, 230, 253, 0.48) 0%, transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(224, 231, 255, 0.55) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-width='0.6' stroke-opacity='0.14'%3E%3Ccircle cx='30' cy='30' r='22'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='60' cy='0' r='22'/%3E%3Ccircle cx='0' cy='60' r='22'/%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+    }
+
+    /* 固定在底部的東京剪影（富士山、晴空塔、東京鐵塔、櫻花） */
+    .tokyo-bg-decoration {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen antialiased relative">
+
+  <!-- 東京和風背景剪影裝飾 -->
+  <div class="tokyo-bg-decoration" aria-hidden="true">
+    <svg class="absolute bottom-0 right-0 w-full max-w-4xl h-auto opacity-[0.08] text-slate-700" viewBox="0 0 900 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 富士山 -->
+      <path d="M120 320 L310 110 C325 94 345 94 360 110 L550 320 Z" fill="currentColor" fill-opacity="0.35" />
+      <path d="M276 148 L310 110 C325 94 345 94 360 110 L394 148 C372 138 355 152 335 138 C318 152 298 138 276 148 Z" fill="#ffffff" fill-opacity="0.85" />
+      <!-- 東京晴空塔 -->
+      <path d="M640 320 L656 120 L660 55 L664 55 L668 120 L684 320 Z" fill="currentColor" fill-opacity="0.65" />
+      <rect x="647" y="135" width="30" height="8" rx="3" fill="currentColor" />
+      <rect x="651" y="95" width="22" height="6" rx="2" fill="currentColor" />
+      <line x1="662" y1="20" x2="662" y2="55" stroke="currentColor" stroke-width="3" />
+      <!-- 東京鐵塔 -->
+      <path d="M750 320 L784 115 L790 115 L824 320 M762 245 L812 245 M770 190 L804 190 M787 70 L787 115" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- 城市底線與高樓 -->
+      <rect x="520" y="255" width="32" height="65" fill="currentColor" fill-opacity="0.3" />
+      <rect x="560" y="230" width="40" height="90" fill="currentColor" fill-opacity="0.25" />
+      <rect x="698" y="245" width="36" height="75" fill="currentColor" fill-opacity="0.28" />
+      <rect x="836" y="235" width="44" height="85" fill="currentColor" fill-opacity="0.3" />
+    </svg>
+    <!-- 右上淡櫻花點綴 -->
+    <svg class="absolute top-6 right-8 w-36 h-36 opacity-25 text-pink-300" viewBox="0 0 120 120" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="88" cy="28" r="7" />
+      <circle cx="102" cy="48" r="5" />
+      <circle cx="62" cy="20" r="4" />
+      <ellipse cx="74" cy="58" rx="6" ry="3.5" transform="rotate(-30 74 58)" />
+      <ellipse cx="42" cy="40" rx="5" ry="3" transform="rotate(25 42 40)" />
+    </svg>
+  </div>
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            2027 東京・大阪 8日7夜雙城自由行
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            2027/01/09（六）— 01/16（六）｜去程 GK028・回程 UO689
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-medium text-slate-600">
+          <span class="px-2.5 py-1 rounded-full bg-pink-50 text-pink-700 border border-pink-100">東京 3 晚</span>
+          <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-100">大阪 4 晚</span>
+        </div>
+      </div>
+
+      <!-- 天數分頁列 -->
+      <nav id="dayTabs" class="flex flex-wrap gap-1.5 pt-2.5 pb-1" aria-label="行程天數切換"></nav>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-5">
+
+    <!-- 可收合：航班與住宿資訊卡 -->
+    <section class="bg-white/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <button
+        id="infoToggleBtn"
+        type="button"
+        class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors"
+        aria-expanded="false"
+        aria-controls="infoPanel"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-800">航班與住宿資訊</h2>
+            <p class="text-xs text-slate-500">點擊展開查看來回航班時間、航廈與東京／大阪住宿詳情</p>
+          </div>
+        </div>
+        <svg id="infoChevron" class="w-5 h-5 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="infoPanel" class="hidden border-t border-slate-100 px-4 sm:px-5 py-4 bg-slate-50/50">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <!-- 來回航班 -->
+          <div class="bg-white rounded-xl p-4 border border-slate-200/80 shadow-xs space-y-2.5">
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
+              <span>✈️</span>
+              <span>來回航班</span>
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <div class="p-2.5 rounded-lg bg-indigo-50/60 border border-indigo-100">
+                <div class="font-bold text-slate-800">去程｜GK028（捷星日本）</div>
+                <div class="text-slate-600 mt-0.5">1/9 (六) 01:05 登機起飛 → 06:20 抵達</div>
+                <div class="text-xs text-slate-500 mt-0.5">香港國際機場 T1 → 成田國際機場 T3</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-sky-50/60 border border-sky-100">
+                <div class="font-bold text-slate-800">回程｜UO689（香港快運）</div>
+                <div class="text-slate-600 mt-0.5">1/16 (六) 19:40 登機 / 20:15 起飛 → 23:55 抵港</div>
+                <div class="text-xs text-slate-500 mt-0.5">關西國際機場 T1 → 香港國際機場 T1</div>
+              </div>
+              <p class="text-[11px] text-slate-400">※ 登機閘口依當日機場公告為準。</p>
+            </div>
+          </div>
+
+          <!-- 東京住宿 -->
+          <a href="https://www.trip.com/w/rtEi0FrNCX2" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl p-4 border border-slate-200/80 hover:border-pink-300 hover:shadow-md transition-all flex flex-col justify-between gap-2">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-pink-600">🏨 東京住宿 (3晚)</span>
+                <span class="text-[11px] text-pink-500 group-hover:translate-x-0.5 transition-transform">Trip.com →</span>
+              </div>
+              <div class="text-sm font-bold text-slate-900">ISSHUKU Taito・Noma Okachimachi III</div>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                2-chōme-5-6 Torigoe, 台東區, 東京都 111-0054<br />
+                入住：1/9 (六) — 退房：1/12 (二)
+              </p>
+            </div>
+            <div class="text-[11px] font-medium text-slate-500 bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100">
+              近淺草橋站 / 新御徒町站
+            </div>
+          </a>
+
+          <!-- 大阪住宿 -->
+          <a href="https://www.trip.com/w/wL46R1sNCX2" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl p-4 border border-slate-200/80 hover:border-sky-300 hover:shadow-md transition-all flex flex-col justify-between gap-2">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-600">🏨 大阪住宿 (4晚)</span>
+                <span class="text-[11px] text-sky-500 group-hover:translate-x-0.5 transition-transform">Trip.com →</span>
+              </div>
+              <div class="text-sm font-bold text-slate-900">KEI STAY NIPPOMBASHI</div>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                2-chōme-6-28 Nipponbashihigashi, 浪速區, 大阪市<br />
+                入住：1/12 (二) — 退房：1/16 (六)
+              </p>
+            </div>
+            <div class="text-[11px] font-medium text-slate-500 bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100">
+              近日本橋站 / 難波商圈 / 黑門市場
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 當日行程主內容 -->
+    <section id="dayContent" class="fade-in"></section>
+  </main>
+
+  <footer class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-400">
+    2027 東京・大阪雙城自由行行程表｜點擊景點卡片按鈕可開啟 Google Maps 定位與建議路線
+  </footer>
+
+  <script>
+    const TOKYO_HOTEL_MAP = 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x60188eb06ff7b75d:0x532bbeddb0cb495d?entry=gemini&utm_source=gemini&utm_campaign=gem-default';
+    const OSAKA_HOTEL_MAP = 'https://www.google.com/maps/place/?q=place_id:ChIJb8OXGK3nAGARpBGR3wJpNlc';
+
+    const CATEGORY_META = {
+      transport: { label: '交通', icon: '🚄', color: 'bg-sky-50 text-sky-700 border-sky-200' },
+      hotel: { label: '住宿', icon: '🏨', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+      food: { label: '美食', icon: '🍽️', color: 'bg-orange-50 text-orange-700 border-orange-200' },
+      sight: { label: '景點', icon: '📍', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      shop: { label: '購物', icon: '🛍️', color: 'bg-pink-50 text-pink-700 border-pink-200' },
+      event: { label: '限定/園區', icon: '✨', color: 'bg-purple-50 text-purple-700 border-purple-200' }
+    };
+
+    const ITINERARY = [
+      {
+        day: 1,
+        label: 'Day 1',
+        date: '1/9 (六)',
+        city: '東京',
+        title: '抵達東京・築地市場・上野・秋葉原',
+        badge: 'bg-pink-100 text-pink-800',
+        stops: [
+          {
+            time: '06:20',
+            name: '抵達東京成田國際機場 T3',
+            query: 'Narita International Airport Terminal 3',
+            category: 'transport',
+            travelMode: 'transit',
+            note: 'GK028 抵達後辦理入境、領取行李並前往市區'
+          },
+          {
+            time: '08:00-08:45',
+            name: '前往東京住宿寄放行李（ISSHUKU Taito・Noma Okachimachi III）',
+            query: '東京都台東区鳥越2-5-6',
+            mapUrl: TOKYO_HOTEL_MAP,
+            category: 'hotel',
+            travelMode: 'transit',
+            note: '2-chōme-5-6 Torigoe, 台東區, 東京都｜寄放行李後輕鬆出發'
+          },
+          {
+            time: '09:15-11:30',
+            name: '築地場外市場（早午餐）',
+            query: 'Tsukiji Outer Market Tokyo',
+            category: 'food',
+            travelMode: 'transit',
+            note: '海鮮丼、玉子燒、草莓大福、和牛串等在地美食'
+          },
+          {
+            time: '12:00-14:45',
+            name: '上野阿美橫丁・秋葉原・神田神社',
+            query: 'Akihabara Tokyo',
+            category: 'shop',
+            travelMode: 'transit',
+            note: '逛阿美橫丁藥妝零食、秋葉原模型電器，順路參拜神田明神',
+            subStops: [
+              { name: '阿美橫丁', query: 'Ameyoko Shopping District Ueno' },
+              { name: '秋葉原', query: 'Akihabara Electric Town' },
+              { name: '神田神社', query: 'Kanda Myojin Shrine Tokyo' }
+            ]
+          },
+          {
+            time: '15:00-16:30',
+            name: '東京住宿 Check-in（ISSHUKU Taito・Noma Okachimachi III）',
+            query: '東京都台東区鳥越2-5-6',
+            mapUrl: TOKYO_HOTEL_MAP,
+            category: 'hotel',
+            travelMode: 'walking',
+            note: '休息或住宿附近逛逛'
+          }
+        ]
+      },
+      {
+        day: 2,
+        label: 'Day 2',
+        date: '1/10 (日)',
+        city: '東京',
+        title: '下町傳統・台場限定活動・銀座晚餐與購物',
+        badge: 'bg-amber-100 text-amber-800',
+        stops: [
+          {
+            time: '09:30',
+            name: '從東京住宿出發（ISSHUKU Taito・Noma Okachimachi III）',
+            query: '東京都台東区鳥越2-5-6',
+            mapUrl: TOKYO_HOTEL_MAP,
+            category: 'hotel',
+            travelMode: 'transit',
+            note: '2-chōme-5-6 Torigoe, 台東區, 東京都｜出發前往淺草寺'
+          },
+          {
+            time: '09:50-11:30',
+            name: '淺草寺（雷門・仲見世通）',
+            query: 'Senso-ji Temple Asakusa Tokyo',
+            category: 'sight',
+            travelMode: 'transit',
+            note: '參拜東京最古老寺院，沿仲見世通散步拍照'
+          },
+          {
+            time: '11:45-13:45',
+            name: '東京晴空塔（Tokyo Skytree）＆ 午餐',
+            query: 'Tokyo Skytree',
+            category: 'sight',
+            travelMode: 'transit',
+            note: '展望台參考票價 ¥2,100 起，可於晴空街道 Solamachi 享用午餐'
+          },
+          {
+            time: '14:30-16:45',
+            name: 'DiverCity Tokyo Plaza（名偵探柯南樂園 2026）',
+            query: 'DiverCity Tokyo Plaza',
+            category: 'event',
+            travelMode: 'transit',
+            note: '逛台場獨角獸鋼彈立像與期間限定活動區'
+          },
+          {
+            time: '17:00-18:00',
+            name: 'DECKS 東京海灘 — 東京水之交響樂',
+            query: 'DECKS Tokyo Beach Odaiba',
+            category: 'sight',
+            travelMode: 'walking',
+            note: '18:00 準時離開前往銀座享用晚餐'
+          },
+          {
+            time: '18:30-19:45',
+            name: '銀座晚餐（二選一）',
+            query: 'Ginza Mitsukoshi Tokyo',
+            category: 'food',
+            travelMode: 'transit',
+            note: '方案一：銀座悟空（可預先預約）｜方案二：銀座三越地下美食街自由挑選',
+            link: 'https://www.tablecheck.com/ja/goku-ginza/reserve/message',
+            linkLabel: 'TableCheck 銀座悟空預約',
+            subStops: [
+              { name: '銀座三越地下美食街', query: 'Ginza Mitsukoshi Food Floor' }
+            ]
+          },
+          {
+            time: '19:45-21:30',
+            name: '伊東屋 (Itoya) 銀座旗艦店 & GINZA SIX',
+            query: 'GINZA SIX Tokyo',
+            category: 'shop',
+            travelMode: 'walking',
+            note: '文具控必逛伊東屋，接著散步逛 GINZA SIX 與屋頂花園後返回住宿',
+            subStops: [
+              { name: '伊東屋 (Itoya) 銀座本店', query: 'Itoya Ginza Main Store' },
+              { name: 'GINZA SIX', query: 'GINZA SIX Tokyo' }
+            ]
+          }
+        ]
+      },
+      {
+        day: 3,
+        label: 'Day 3',
+        date: '1/11 (一)',
+        city: '東京',
+        title: '原宿表參道・澀谷高空夜景',
+        badge: 'bg-emerald-100 text-emerald-800',
+        stops: [
+          {
+            time: '09:30',
+            name: '從東京住宿出發（ISSHUKU Taito・Noma Okachimachi III）',
+            query: '東京都台東区鳥越2-5-6',
+            mapUrl: TOKYO_HOTEL_MAP,
+            category: 'hotel',
+            travelMode: 'transit',
+            note: '2-chōme-5-6 Torigoe, 台東區, 東京都｜淺草橋站搭 JR 總武線往代代木／明治神宮'
+          },
+          {
+            time: '10:15-11:30',
+            name: '明治神宮',
+            query: 'Meiji Jingu Shrine Tokyo',
+            category: 'sight',
+            travelMode: 'walking',
+            note: '漫步綠意參道，參拜東京指標性神社'
+          },
+          {
+            time: '11:45-13:30',
+            name: 'SWEETS PARADISE 原宿店（甜點放題午餐）',
+            query: 'SWEETS PARADISE SoLaDo Harajuku',
+            category: 'food',
+            travelMode: 'walking',
+            note: '位於竹下通 SoLaDo 3F，建議事先確認是否為聯名檔期'
+          },
+          {
+            time: '13:30-15:30',
+            name: '原宿竹下通 & 表參道逛街',
+            query: 'Takeshita Street Harajuku',
+            category: 'shop',
+            travelMode: 'walking',
+            note: '潮流小店、甜點與精品建築街道',
+            subStops: [
+              { name: '竹下通', query: 'Takeshita Street Harajuku' },
+              { name: '表參道', query: 'Omotesando Tokyo' }
+            ]
+          },
+          {
+            time: '15:45-18:30',
+            name: '澀谷忠犬八公 & SHIBUYA SKY（16:00 入場）',
+            query: 'SHIBUYA SKY',
+            category: 'sight',
+            travelMode: 'transit',
+            note: '日落時段 360° 俯瞰澀谷十字路口與東京市景'
+          },
+          {
+            time: '18:30-21:30',
+            name: '澀谷晚餐 → 返回台東區鳥越住宿',
+            query: '東京都台東区鳥越2-5-6',
+            mapUrl: TOKYO_HOTEL_MAP,
+            category: 'food',
+            travelMode: 'transit',
+            note: '晚餐後返回 ISSHUKU Taito・Noma Okachimachi III 休息'
+          }
+        ]
+      },
+      {
+        day: 4,
+        label: 'Day 4',
+        date: '1/12 (二)',
+        city: '東京 → 大阪',
+        title: '東京站最後衝刺 → 新幹線前往大阪',
+        badge: 'bg-sky-100 text-sky-800',
+        stops: [
+          {
+            time: '09:30-11:00',
+            name: '住宿 Check-out',
+            query: '東京都台東区鳥越2-5-6',
+            mapUrl: TOKYO_HOTEL_MAP,
+            category: 'hotel',
+            travelMode: 'transit',
+            note: 'ISSHUKU Taito・Noma Okachimachi III 退房'
+          },
+          {
+            time: '11:15-13:30',
+            name: '東京站一番街（伴手禮與午餐）',
+            query: 'Tokyo Station Ichibangai',
+            category: 'shop',
+            travelMode: 'transit',
+            note: '角色街、拉麵街、東京香蕉等伴手禮一次買齊'
+          },
+          {
+            time: '14:00-16:30',
+            name: '東海道新幹線 NOZOMI 267（東京 → 新大阪）',
+            query: 'Shin-Osaka Station',
+            category: 'transport',
+            travelMode: 'transit',
+            note: '座位：5車 6D/E、7D/E｜參考票價 ¥57,280（總額）'
+          },
+          {
+            time: '17:00-18:00',
+            name: '大阪住宿 Check-in (KEI STAY NIPPOMBASHI)',
+            query: 'KEI STAY NIPPOMBASHI Osaka',
+            mapUrl: OSAKA_HOTEL_MAP,
+            category: 'hotel',
+            travelMode: 'transit',
+            note: '2-chōme-6-28 Nipponbashihigashi, 浪速區, 大阪市｜放好行李準備夜逛'
+          },
+          {
+            time: '19:30-20:20',
+            name: '道頓堀（固力果看板）・心齋橋筋商店街',
+            query: 'Dotonbori Glico Sign Osaka',
+            category: 'sight',
+            travelMode: 'walking',
+            note: '餐前先在難波、道頓堀沿岸散步拍照'
+          },
+          {
+            time: '20:30',
+            name: '晚餐：燒肉屋 大牧場 道頓堀店（已預約 20:30）',
+            query: 'YAKINIKUYA DAIBOKUJOU Dotonbori Osaka',
+            category: 'food',
+            travelMode: 'walking',
+            note: '黒毛和牛燒肉／神戶牛燒肉吃到飽（參考價位 ¥6,578～¥13,750／人）',
+            link: 'https://gurunavi.com/en/reserve/user/confirm/?reserve_id=PL7981992658736b5&contents_id=lang_gcom&s=FB83indjXWjJipvv8kxgNj9d%252BVV1hPMzeqrctFNXWjJLwyPXM1pnIcoycF%252BPLSwj9R9JrYDSFlCt4BqyrZV8xF4FXWkj2Ln%252BmKG%252B3NC53oJb9ECHCiiXGDmgp8yyWHWjaC0PpyfzR7dMlxOzpTHoKXc47F7q73mGUINo9PP%252BwOUBBBz6HYF%252F3BQHXdXrw9z0%252B5e0FscFZLRa0ynhwFIByFWlTAlHxJYRQhRCEVG0uSlgUwi87oZQ%252FaVdwvHA%252B2FFWGQ3NooU9MBsN27LHTlOaCFo5SHvljidsisqbJZCR4WPqoYXmZIA2kTjsaSSZ2UXauY0g7V8SdIM%252FAnncaHR1whdZnjIDyaQv9v9oJg3Umx1yFT%252FOW%252FJW0scWqk44m%252F%252B4beagD1ge5S8riMqe6K7aOt0uw2zPTa3m90DsLqJYWUpTTrNNQ0pMuzTOc10%252BdMJqUUt0LViMyf6oUfWsakiKAnBrXtThsZOKmTe0n%252BwsDRZ6Di1ZMoZn5bbzU2HPPtJbGhNgYzi9fBT3tr35kk3AFTjR2RE%252BJlISyek0iDm39qE5isS5nTng%252Fy%252B9o0f8VUntbPCtqiDKTT53nAiL%252BWgHuvYVHGPlb0Om%252FSBFRUmZ%252BawBoTP3SLWRFKq%252FOvhs7IgCBAff85a2A%252BT%252Fw1cLoq3agym885nqJ%252BHd5wb6MrwGYY%253D',
+            linkLabel: '查看 Gurunavi 預約確認'
+          }
+        ]
+      },
+      {
+        day: 5,
+        label: 'Day 5',
+        date: '1/13 (三)',
+        city: '大阪',
+        title: '日本環球影城 USJ 全日狂歡',
+        badge: 'bg-purple-100 text-purple-800',
+        stops: [
+          {
+            time: '07:15',
+            name: '由大阪住宿出發 (KEI STAY NIPPOMBASHI)',
+            query: 'KEI STAY NIPPOMBASHI Osaka',
+            mapUrl: OSAKA_HOTEL_MAP,
+            category: 'hotel',
+            travelMode: 'transit',
+            note: '直接從住宿出發搭車前往 Universal City 站'
+          },
+          {
+            time: '08:15-20:30',
+            name: '日本環球影城 Universal Studios Japan (USJ)',
+            query: 'Universal Studios Japan',
+            category: 'event',
+            travelMode: 'transit',
+            note: '🎟️ 已購 Express Pass：快速通行證 5 - Race & Adventure',
+            attachment: {
+              src: 'https://drive.google.com/thumbnail?id=1qOmxcecudfet_U2JdqM3Of8oFHmZ2rhg&sz=w2000',
+              label: '查看 USJ 園區地圖'
+            }
+          },
+          {
+            time: '21:15-22:30',
+            name: '晚餐／宵夜：一蘭拉麵 道頓堀店本館',
+            query: 'Ichiran Dotonbori Main Building Osaka',
+            category: 'food',
+            travelMode: 'walking',
+            note: '回難波商圈享用熱騰騰一蘭拉麵，吃完散步回 KEI STAY NIPPOMBASHI 休息'
+          }
+        ]
+      },
+      {
+        day: 6,
+        label: 'Day 6',
+        date: '1/14 (四)',
+        city: '奈良 → 大阪',
+        title: '奈良公園餵鹿・梅田鋼彈展與藍天夜景',
+        badge: 'bg-orange-100 text-orange-800',
+        stops: [
+          {
+            time: '10:00',
+            name: '由大阪住宿出發 (KEI STAY NIPPOMBASHI)',
+            query: 'KEI STAY NIPPOMBASHI Osaka',
+            mapUrl: OSAKA_HOTEL_MAP,
+            category: 'hotel',
+            travelMode: 'transit',
+            note: '從近鐵日本橋站搭近鐵奈良線直達（約 40 分鐘免轉車）'
+          },
+          {
+            time: '10:45-14:30',
+            name: '奈良公園（餵鹿・東大寺・春日大社）',
+            query: 'Nara Park Japan',
+            category: 'sight',
+            travelMode: 'transit',
+            note: '散步拍照與餵小鹿，順路參觀世界遺產東大寺大佛殿',
+            subStops: [
+              { name: '東大寺', query: 'Todai-ji Temple Nara' },
+              { name: '春日大社', query: 'Kasuga Taisha Shrine Nara' }
+            ]
+          },
+          {
+            time: '15:30-17:30',
+            name: 'LUCUA Osaka — GUNDAM HEAD LAB（先攻鋼彈與角色樓層）',
+            query: 'LUCUA Osaka',
+            category: 'event',
+            travelMode: 'walking',
+            note: '先逛梅田車站旁的鋼彈與動漫角色樓層'
+          },
+          {
+            time: '17:30-19:00',
+            name: '友都八喜 Yodobashi 梅田（電器／模型）',
+            query: 'Yodobashi Camera Multimedia Umeda',
+            category: 'shop',
+            travelMode: 'walking',
+            note: '視體力順路經過購物中心 HEP FIVE 外觀拍照'
+          },
+          {
+            time: '19:00-20:30',
+            name: '晚餐（LUCUA 餐飲樓層或往藍天大樓路上解決）',
+            query: 'LUCUA Osaka Dining',
+            category: 'food',
+            travelMode: 'walking',
+            note: '彈性選擇梅田周邊餐廳'
+          },
+          {
+            time: '20:30-21:45',
+            name: '梅田藍天大樓空中庭園展望台 → 返回 KEI STAY NIPPOMBASHI',
+            query: 'Umeda Sky Building',
+            category: 'sight',
+            travelMode: 'transit',
+            note: '欣賞大阪高空夜景後搭車返回住宿'
+          }
+        ]
+      },
+      {
+        day: 7,
+        label: 'Day 7',
+        date: '1/15 (五)',
+        city: '京都',
+        title: '伏見稻荷・清水寺・八坂神社・祇園河原町',
+        badge: 'bg-rose-100 text-rose-800',
+        stops: [
+          {
+            time: '08:00',
+            name: '由大阪住宿出發 (KEI STAY NIPPOMBASHI)',
+            query: 'KEI STAY NIPPOMBASHI Osaka',
+            mapUrl: OSAKA_HOTEL_MAP,
+            category: 'hotel',
+            travelMode: 'transit',
+            note: '直接從住宿出發搭車前往京都伏見稻荷'
+          },
+          {
+            time: '09:30-11:30',
+            name: '伏見稻荷大社（千本鳥居）',
+            query: 'Fushimi Inari Taisha Kyoto',
+            category: 'sight',
+            travelMode: 'transit',
+            note: '早上光線最適合拍千本鳥居，也可順便在周邊吃點心'
+          },
+          {
+            time: '12:15-14:45',
+            name: '清水寺 & 二年坂・三年坂',
+            query: 'Kiyomizu-dera Temple Kyoto',
+            category: 'sight',
+            travelMode: 'walking',
+            note: '經典清水舞台與石板古街散策，沿路享用午餐或抹茶甜點'
+          },
+          {
+            time: '15:00-15:30',
+            name: '八坂神社',
+            query: 'Yasaka Shrine Kyoto',
+            category: 'sight',
+            travelMode: 'walking',
+            note: '從二三年坂順路下坡經過參拜，朱紅西樓門超好拍'
+          },
+          {
+            time: '15:30-17:30',
+            name: '祇園花見小路',
+            query: 'Hanamikoji Street Gion Kyoto',
+            category: 'sight',
+            travelMode: 'walking',
+            note: '古色古香的茶屋町街景，注意拍照禮儀'
+          },
+          {
+            time: '17:30-20:00',
+            name: '京都河原町（晚餐與逛街）→ 返回 KEI STAY NIPPOMBASHI',
+            query: 'Kawaramachi Kyoto',
+            category: 'food',
+            travelMode: 'transit',
+            note: '晚餐後搭阪急或京阪電鐵返回大阪住宿'
+          }
+        ]
+      },
+      {
+        day: 8,
+        label: 'Day 8',
+        date: '1/16 (六)',
+        city: '大阪 → 香港',
+        title: '黑門市場・大阪城公園・難波美國村最後補貨・返港',
+        badge: 'bg-teal-100 text-teal-800',
+        stops: [
+          {
+            time: '09:30-10:00',
+            name: '住宿 Check-out & 寄放行李',
+            query: 'KEI STAY NIPPOMBASHI Osaka',
+            mapUrl: OSAKA_HOTEL_MAP,
+            category: 'hotel',
+            travelMode: 'walking',
+            note: '退房後可將行李寄放於住宿或南海難波站置物櫃'
+          },
+          {
+            time: '10:00-11:30',
+            name: '黑門市場（早午餐）',
+            query: 'Kuromon Ichiba Market Osaka',
+            category: 'food',
+            travelMode: 'transit',
+            note: '就在日本橋旁邊！新鮮海膽、干貝、草莓、神戶牛串一次滿足'
+          },
+          {
+            time: '12:00-14:30',
+            name: '大阪城公園 & 天守閣',
+            query: 'Osaka Castle Park',
+            category: 'sight',
+            travelMode: 'transit',
+            note: '慢慢逛護城河與天守閣周邊拍照'
+          },
+          {
+            time: '15:00-16:15',
+            name: '難波公園・心齋橋最後補貨（順路逛美國村）',
+            query: 'Namba Parks Osaka',
+            category: 'shop',
+            travelMode: 'walking',
+            note: '美國村就在心齋橋西側，步行約 5 分鐘可順路逛逛',
+            subStops: [
+              { name: '美國村 (Amerikamura)', query: 'Amerikamura Osaka' },
+              { name: '心齋橋筋商店街', query: 'Shinsaibashi-suji Shopping Street' }
+            ]
+          },
+          {
+            time: '16:30',
+            name: '南海電鐵（難波 → 關西機場）',
+            query: 'Nankai Namba Station',
+            category: 'transport',
+            travelMode: 'transit',
+            note: '直達關西機場約 45–50 分鐘，先取行李再搭車'
+          },
+          {
+            time: '17:30-17:45',
+            name: '抵達關西國際機場 T1',
+            query: 'Kansai International Airport Terminal 1',
+            category: 'transport',
+            travelMode: 'transit',
+            note: '辦理登機、托運行李與最後免稅店採買'
+          },
+          {
+            time: '20:15',
+            name: '搭乘 UO689 返回香港（23:55 抵港）',
+            query: 'Hong Kong International Airport',
+            category: 'transport',
+            travelMode: 'transit',
+            note: '預計 19:40 登機，平安返港！'
+          }
+        ]
+      },
+      {
+        day: 'backup-tokyo',
+        label: '後備節目',
+        date: '東京',
+        city: '東京',
+        title: '東京候補景點與體驗',
+        badge: 'bg-slate-200 text-slate-700',
+        isBackup: true,
+        stops: [
+          {
+            time: '候補 1',
+            name: '富士山一日遊（河口湖・下吉田）',
+            query: 'Lake Kawaguchiko Yamanashi',
+            category: 'sight',
+            note: '若天氣晴朗想看富士山可評估參加一日團',
+            link: 'https://hk.trip.com/things-to-do/detail/60225529',
+            linkLabel: 'Trip.com 富士山一日遊'
+          },
+          {
+            time: '候補 2',
+            name: 'teamLab Planets TOKYO（豐洲）',
+            query: 'teamLab Planets TOKYO',
+            category: 'event',
+            note: '沉浸式赤腳光影藝術展，需提前網路購票'
+          },
+          {
+            time: '候補 3',
+            name: 'SMALL WORLDS 微縮世界博物館',
+            query: 'SMALL WORLDS Tokyo',
+            category: 'sight',
+            note: '室內大型微縮模型展，雨天絕佳備案'
+          },
+          {
+            time: '候補 4',
+            name: '東京 JOYPOLIS 室內遊樂園（台場）',
+            query: 'Tokyo Joypolis',
+            category: 'event',
+            note: '位於 DECKS 東京海灘內，適合雨天或天氣冷時遊玩'
+          }
+        ]
+      },
+      {
+        day: 'backup-yokohama',
+        label: '後備日',
+        date: '東京-橫濱',
+        city: '東京-橫濱',
+        title: '橫濱動物園 Zoorasia ＋ 紅磚倉庫海景一日遊',
+        badge: 'bg-cyan-100 text-cyan-800',
+        stops: [
+          {
+            time: '08:30',
+            name: '從東京住宿出發（ISSHUKU Taito・Noma Okachimachi III）',
+            query: '東京都台東区鳥越2-5-6',
+            mapUrl: TOKYO_HOTEL_MAP,
+            category: 'hotel',
+            travelMode: 'transit',
+            note: '搭車前往橫濱方向，轉乘相鐵線與巴士前往橫濱動物園（單程約 1 小時）'
+          },
+          {
+            time: '10:00-13:30',
+            name: '橫濱動物園（Zoorasia）',
+            query: 'Yokohama Zoological Gardens Zoorasia',
+            category: 'sight',
+            travelMode: 'transit',
+            note: '日本最大級生態動物園之一，建議預留至少 3–4 小時'
+          },
+          {
+            time: '15:00-19:00',
+            name: '橫濱紅磚倉庫・港未來海景散步 & 晚餐',
+            query: 'Yokohama Red Brick Warehouse',
+            category: 'shop',
+            travelMode: 'transit',
+            note: '逛文創雜貨、吃鬆餅甜點，傍晚欣賞港口夜景後返回東京'
+          }
+        ]
+      },
+      {
+        day: 'backup-osaka',
+        label: '後備日',
+        date: '大阪',
+        city: '大阪',
+        title: '海遊館・天保山摩天輪・日本橋電電城（雨天／慢活備案）',
+        badge: 'bg-indigo-100 text-indigo-800',
+        stops: [
+          {
+            time: '09:30',
+            name: '由大阪住宿出發 (KEI STAY NIPPOMBASHI)',
+            query: 'KEI STAY NIPPOMBASHI Osaka',
+            mapUrl: OSAKA_HOTEL_MAP,
+            category: 'hotel',
+            travelMode: 'transit',
+            note: '搭地鐵前往大阪港站，直達海遊館與天保山商圈'
+          },
+          {
+            time: '10:30-14:00',
+            name: '海遊館 & 天保山摩天輪（含午餐）',
+            query: 'Osaka Aquarium Kaiyukan',
+            category: 'sight',
+            travelMode: 'transit',
+            note: '世界最大級室內水族館之一，午餐可於天保山 Marketplace 享用'
+          },
+          {
+            time: '15:00-18:00',
+            name: '日本橋電電城（Den Den Town）',
+            query: 'Nipponbashi Denden Town Osaka',
+            category: 'shop',
+            travelMode: 'walking',
+            note: '離住宿超近，動漫模型、扭蛋、公仔挖寶聖地'
+          },
+          {
+            time: '18:30',
+            name: '返回 KEI STAY NIPPOMBASHI 休息',
+            query: 'KEI STAY NIPPOMBASHI Osaka',
+            mapUrl: OSAKA_HOTEL_MAP,
+            category: 'hotel',
+            note: '逛完直接散步回住宿放戰利品，晚上可再自由去難波吃晚餐'
+          }
+        ]
+      }
+    ];
+
+    let activeIndex = 0;
+
+    function buildMapSearchUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function buildRouteUrl(origin, destination, mode = 'transit') {
+      return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=${mode}`;
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('dayTabs');
+      container.innerHTML = ITINERARY.map((item, idx) => {
+        const isActive = idx === activeIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectDay(${idx})"
+            class="shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all border flex flex-col items-center justify-center leading-tight min-w-[60px] ${
+              isActive
+                ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                : 'bg-white/90 text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900'
+            }"
+          >
+            <span>${item.label}</span>
+            <span class="mt-0.5 text-[10px] font-normal ${isActive ? 'text-slate-300' : 'text-slate-400'}">${item.date}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDay(idx) {
+      const day = ITINERARY[idx];
+      const container = document.getElementById('dayContent');
+
+      const stopsHtml = day.stops.map((stop, sIdx) => {
+        const meta = CATEGORY_META[stop.category] || CATEGORY_META.sight;
+        const mapHref = stop.mapUrl || buildMapSearchUrl(stop.query);
+        const nextStop = day.stops[sIdx + 1];
+
+        const subStopsHtml = stop.subStops && stop.subStops.length
+          ? `<div class="mt-3 flex flex-col gap-2">
+              ${stop.subStops.map(sub => {
+                const subHref = sub.mapUrl || buildMapSearchUrl(sub.query);
+                return `<a href="${subHref}" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200/80 text-sm font-medium transition-colors">
+                  <span class="flex items-center gap-2"><span>📍</span><span>${sub.name}</span></span>
+                  <span class="text-xs text-slate-400">地圖 →</span>
+                </a>`;
+              }).join('')}
+            </div>`
+          : '';
+
+        const externalLinkHtml = stop.link
+          ? `<a href="${stop.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold transition-colors">
+              <span>🔗</span><span>${stop.linkLabel || '相關連結'}</span>
+            </a>`
+          : '';
+
+        const attachmentHtml = stop.attachment
+          ? `<button type="button" onclick="openAttachment('${stop.attachment.src}', '${stop.attachment.label}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-semibold transition-colors">
+              <span>📎</span><span>${stop.attachment.label}</span>
+            </button>`
+          : '';
+
+        const routeHtml = nextStop && !day.isBackup
+          ? `<div class="flex items-center justify-center py-1.5">
+              <a href="${buildRouteUrl(stop.query, nextStop.query, stop.travelMode || 'transit')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-medium shadow-xs transition-colors">
+                <span>${stop.travelMode === 'walking' ? '🚶' : '🚆'}</span>
+                <span>建議行程路線</span>
+                <span class="text-slate-400">→</span>
+              </a>
+            </div>`
+          : '';
+
+        return `
+          <div>
+            <article class="bg-white/95 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-shadow">
+              <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+                <div class="sm:w-28 shrink-0 flex sm:flex-col items-center sm:items-start gap-2 sm:gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded-lg">${stop.time}</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${meta.color}">
+                    <span>${meta.icon}</span><span>${meta.label}</span>
+                  </span>
+                </div>
+
+                <div class="flex-1 min-w-0">
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${stop.name}</h3>
+                  ${stop.note ? `<p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${stop.note}</p>` : ''}
+                  ${subStopsHtml}
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    <a href="${mapHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition-colors">
+                      <span>🗺️</span><span>在 Google Maps 查看</span>
+                    </a>
+                    ${attachmentHtml}
+                    ${externalLinkHtml}
+                  </div>
+                </div>
+              </div>
+            </article>
+            ${routeHtml}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${day.badge}">${day.city}</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-500">${day.date}</span>
+            </div>
+          </div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">${day.label}｜${day.title}</h2>
+        </div>
+        <div class="space-y-1">
+          ${stopsHtml}
+        </div>
+      `;
+    }
+
+    function selectDay(idx) {
+      activeIndex = idx;
+      renderTabs();
+      renderDay(idx);
+      const content = document.getElementById('dayContent');
+      content.classList.remove('fade-in');
+      void content.offsetWidth;
+      content.classList.add('fade-in');
+    }
+
+    // 航班與住宿折疊切換
+    const infoToggleBtn = document.getElementById('infoToggleBtn');
+    const infoPanel = document.getElementById('infoPanel');
+    const infoChevron = document.getElementById('infoChevron');
+
+    infoToggleBtn.addEventListener('click', () => {
+      const isHidden = infoPanel.classList.toggle('hidden');
+      infoToggleBtn.setAttribute('aria-expanded', String(!isHidden));
+      infoChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+
+    // 手機左右滑動切換前後一日
+    const dayContentEl = document.getElementById('dayContent');
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    dayContentEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    dayContentEl.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const touchEndY = e.changedTouches[0].screenY;
+      const diffX = touchEndX - touchStartX;
+      const diffY = touchEndY - touchStartY;
+
+      // 水平滑動距離需大於 60px 且明顯大於垂直滑動，避免上下捲動時誤觸
+      if (Math.abs(diffX) > 60 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
+        if (diffX < 0 && activeIndex < ITINERARY.length - 1) {
+          selectDay(activeIndex + 1); // 向左滑 → 下一日
+        } else if (diffX > 0 && activeIndex > 0) {
+          selectDay(activeIndex - 1); // 向右滑 → 前一日
+        }
+      }
+    }, { passive: true });
+
+    // 初始化渲染
+    renderTabs();
+    renderDay(0);
+
+    // 附件燈箱控制
+    function openAttachment(src, title) {
+      const modal = document.getElementById('attachmentModal');
+      const img = document.getElementById('attachmentImg');
+      const titleEl = document.getElementById('attachmentTitle');
+      const fallback = document.getElementById('attachmentFallback');
+      titleEl.textContent = title || '附件預覽';
+      fallback.classList.add('hidden');
+      img.classList.remove('hidden');
+      img.src = src;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAttachment() {
+      const modal = document.getElementById('attachmentModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+
+  <!-- 附件預覽燈箱 -->
+  <div id="attachmentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4" onclick="closeAttachment()">
+    <div class="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200">
+        <h3 id="attachmentTitle" class="text-sm sm:text-base font-bold text-slate-800">附件預覽</h3>
+        <button type="button" onclick="closeAttachment()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition-colors" aria-label="關閉">✕</button>
+      </div>
+      <div class="p-3 sm:p-4 max-h-[80vh] overflow-auto bg-slate-50 flex items-center justify-center">
+        <img id="attachmentImg" src="" alt="USJ 園區地圖" class="w-full h-auto rounded-lg" onerror="this.classList.add('hidden'); document.getElementById('attachmentFallback').classList.remove('hidden');" />
+        <div id="attachmentFallback" class="hidden text-center py-8 px-4 text-sm text-slate-600 space-y-2">
+          <p class="font-semibold text-slate-800">無法直接預覽圖片</p>
+          <p class="text-xs text-slate-500">請確認 Google 雲端硬碟檔案已設為「知道連結的任何人皆可檢視」，或直接點下方連結開啟原圖：</p>
+          <a href="https://drive.google.com/file/d/1qOmxcecudfet_U2JdqM3Of8oFHmZ2rhg/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold transition-colors">
+            <span>↗</span><span>在 Google 雲端硬碟開啟原圖</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
