@@ -431,7 +431,79 @@
             query: 'Tokyo Station Ichibangai',
             category: 'shop',
             travelMode: 'transit',
-            note: '角色街、拉麵街、東京香蕉等伴手禮一次買齊（配合 16:00 新幹線發車，時間充裕可慢慢逛）'
+            note: '角色街、拉麵街、東京香蕉等伴手禮一次買齊（配合 16:00 新幹線發車，時間充裕可慢慢逛）',
+            guide: {
+              buttonLabel: '一番街 5 大區＆地標攻略',
+              title: '東京駅一番街｜5 大區＆有名地標攻略',
+              subtitle: '位於東京車站八重洲側（改札外），全室內不怕下雨或寒風',
+              sections: [
+                {
+                  heading: '一、一番街本身必逛 5 大區',
+                  items: [
+                    {
+                      badge: 'B1 北側｜人氣最高',
+                      badgeColor: 'bg-pink-50 text-pink-700 border-pink-200',
+                      title: '東京動漫人物街（東京キャラクターストリート）',
+                      desc: '聚集各大電視台官方店與人氣 IP 專賣店，包含 <b>Chiikawa Land（吉伊卡哇）</b>、<b>Pokémon Store</b>、<b>橡果共和國（吉卜力）</b>、<b>拉拉熊</b>、<b>星之卡比（Kirby Café PETIT）</b>、<b>mofusand</b> 等；中央「Ichiban Plaza」常有限定快閃店。',
+                      query: 'Tokyo Character Street'
+                    },
+                    {
+                      badge: 'B1 南側',
+                      badgeColor: 'bg-orange-50 text-orange-700 border-orange-200',
+                      title: '東京拉麵街（東京ラーメンストリート）',
+                      desc: '集結多間超人氣拉麵名店，最經典的是濃厚魚介沾麵「<b>六厘舍</b>」。11:30–13:30 尖峰容易大排長龍，建議 <b>11:15 一抵達就先吃午餐</b>最省時。',
+                      query: 'Tokyo Ramen Street'
+                    },
+                    {
+                      badge: 'B1 中央',
+                      badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
+                      title: '東京甜點樂園（東京おかしランド）',
+                      desc: '<b>Calbee、森永製菓、固力果／龜田製菓</b>等零食大廠直營店，最大亮點是<b>現炸現做</b>零食（如熱呼呼現炸薯片／薯條）與超商買不到的限定口味。',
+                      query: 'Tokyo Okashi Land'
+                    },
+                    {
+                      badge: '1F 八重洲北口',
+                      badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
+                      title: 'TOKYO GIFT PALETTE',
+                      desc: '主打高質感伴手禮，像是開心果甜點 <b>PISTA & TOKYO</b>、焦糖布蕾塔 <b>BRULEE MERIZE</b> 等東京車站限定禮盒都集中在這一區。',
+                      query: 'TOKYO GIFT PALETTE'
+                    },
+                    {
+                      badge: 'B1 / 2F',
+                      badgeColor: 'bg-sky-50 text-sky-700 border-sky-200',
+                      title: '日本美食街道（B1）／東京美食區（2F）',
+                      desc: '不想排拉麵或想坐下來舒服吃正餐時的選擇，涵蓋各式日式料理與地方特色餐廳。',
+                      query: 'Tokyo Station Ichibangai'
+                    }
+                  ]
+                },
+                {
+                  heading: '二、順便拍「有名地標」（丸之內側）',
+                  intro: '※ 一番街位在現代化的八重洲側，經典地標在對面的<b>丸之內口</b>（穿過北自由通路步行約 3–5 分鐘）。',
+                  items: [
+                    {
+                      badge: '丸之內口',
+                      badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                      title: '東京車站丸之內紅磚駅舍',
+                      desc: '百年復古紅磚建築本人，車站廣場超好拍！',
+                      query: 'Tokyo Station Marunouchi Building'
+                    },
+                    {
+                      badge: '丸之內南口旁 6F',
+                      badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                      title: 'KITTE 購物中心屋頂花園（KITTE ガーデン）',
+                      desc: '<b>免費</b>俯瞰整個東京車站紅磚建築與新幹線鐵道，帶行李也能輕鬆搭電梯上去。',
+                      query: 'KITTE Garden Tokyo'
+                    }
+                  ]
+                }
+              ],
+              tips: [
+                '<b>先寄放行李</b>：動漫人物街與拉麵街走道較窄且人潮多，建議一到東京站先用置物櫃放行李再逛。',
+                '<b>護照隨身帶</b>：部分店家支援免稅，記得把護照放在隨身包包。',
+                '<b>預留搭車時間</b>：東海道新幹線月台在八重洲側改札內，建議提早 25–30 分鐘取行李、進站買便當上車。'
+              ]
+            }
           },
           {
             time: '16:00-18:30',
@@ -844,6 +916,12 @@
             </button>`
           : '';
 
+        const guideHtml = stop.guide
+          ? `<button type="button" onclick="openGuide(${idx}, ${sIdx})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition-colors">
+              <span>📖</span><span>${stop.guide.buttonLabel || '逛街攻略'}</span>
+            </button>`
+          : '';
+
         const routeHtml = nextStop && !day.isBackup
           ? `<div class="flex items-center justify-center py-1.5">
               <a href="${buildRouteUrl(stop.query, nextStop.query, stop.travelMode || 'transit')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 hover:bg-slate-100 text-slate-600 border border-slate-200 text-xs font-medium shadow-xs transition-colors">
@@ -873,6 +951,7 @@
                     <a href="${mapHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold transition-colors">
                       <span>🗺️</span><span>在 Google Maps 查看</span>
                     </a>
+                    ${guideHtml}
                     ${attachmentHtml}
                     ${externalLinkHtml}
                   </div>
@@ -970,7 +1049,84 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
+
+    // 攻略資訊燈箱控制
+    function openGuide(dayIdx, stopIdx) {
+      const stop = ITINERARY[dayIdx] && ITINERARY[dayIdx].stops[stopIdx];
+      if (!stop || !stop.guide) return;
+      const g = stop.guide;
+      const modal = document.getElementById('guideModal');
+      document.getElementById('guideTitle').textContent = g.title || stop.name;
+      const subtitleEl = document.getElementById('guideSubtitle');
+      if (g.subtitle) {
+        subtitleEl.textContent = g.subtitle;
+        subtitleEl.classList.remove('hidden');
+      } else {
+        subtitleEl.classList.add('hidden');
+      }
+
+      const sectionsHtml = (g.sections || []).map(sec => `
+        <section class="space-y-2.5">
+          <h4 class="text-sm font-bold text-slate-900">${sec.heading}</h4>
+          ${sec.intro ? `<p class="text-xs text-slate-600 leading-relaxed">${sec.intro}</p>` : ''}
+          <div class="space-y-2">
+            ${(sec.items || []).map(item => `
+              <div class="rounded-xl bg-white border border-slate-200/80 p-3 shadow-sm space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${item.badgeColor || 'bg-slate-50 text-slate-700 border-slate-200'}">${item.badge}</span>
+                  ${item.query ? `<a href="${buildMapSearchUrl(item.query)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 whitespace-nowrap">🗺️ 地圖 →</a>` : ''}
+                </div>
+                <div class="text-sm font-bold text-slate-900">${item.title}</div>
+                <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `).join('');
+
+      const tipsHtml = g.tips && g.tips.length
+        ? `<section class="rounded-xl bg-amber-50/80 border border-amber-200/80 p-3.5 space-y-1.5">
+            <h4 class="text-xs sm:text-sm font-bold text-amber-900">💡 Day 4 帶行李的實用小提醒</h4>
+            <ul class="list-disc pl-4 space-y-1 text-xs text-amber-900/90 leading-relaxed">
+              ${g.tips.map(t => `<li>${t}</li>`).join('')}
+            </ul>
+          </section>`
+        : '';
+
+      document.getElementById('guideBody').innerHTML = `${sectionsHtml}${tipsHtml}`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeGuide() {
+      const modal = document.getElementById('guideModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeGuide();
+        closeAttachment();
+      }
+    });
   </script>
+
+  <!-- 攻略資訊燈箱 -->
+  <div id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4" onclick="closeGuide()">
+    <div class="relative w-full max-w-2xl bg-slate-50 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3 px-4 sm:px-5 py-3.5 bg-white border-b border-slate-200 shrink-0">
+        <div class="min-w-0">
+          <h3 id="guideTitle" class="text-sm sm:text-base font-bold text-slate-900">攻略資訊</h3>
+          <p id="guideSubtitle" class="text-xs text-slate-500 mt-0.5 hidden"></p>
+        </div>
+        <button type="button" onclick="closeGuide()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold transition-colors shrink-0" aria-label="關閉">✕</button>
+      </div>
+      <div id="guideBody" class="p-4 sm:p-5 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
 
   <!-- 附件預覽燈箱 -->
   <div id="attachmentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4" onclick="closeAttachment()">
