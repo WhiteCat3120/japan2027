@@ -622,27 +622,87 @@
             mapUrl: OSAKA_HOTEL_MAP,
             category: 'hotel',
             travelMode: 'transit',
-            note: '從近鐵日本橋站搭近鐵奈良線直達（約 40 分鐘免轉車）'
+            note: '從近鐵日本橋站搭近鐵奈良線直達近鐵奈良站（約 40 分鐘免轉車）'
           },
           {
-            time: '10:45-14:30',
-            name: '奈良公園（餵鹿・東大寺・春日大社）',
+            time: '10:45-13:00',
+            name: '奈良公園（經典必去・高效率不繞路方案）',
             query: 'Nara Park Japan',
             category: 'sight',
-            travelMode: 'transit',
-            note: '散步拍照與餵小鹿，順路參觀世界遺產東大寺大佛殿',
+            travelMode: 'walking',
+            note: '不搭巴士也能靠雙腳順路走完：近鐵奈良站 → 興福寺（五重塔修繕中，外觀經過拍照）→ 奈良公園餵鹿 → 東大寺（南大門＋大佛殿）→ 春日大社（石燈籠參道）→ 回到近鐵奈良站旁東向商店街。',
             subStops: [
-              { name: '東大寺', query: 'Todai-ji Temple Nara' },
-              { name: '春日大社', query: 'Kasuga Taisha Shrine Nara' }
+              { name: '興福寺（外觀拍照）', query: 'Kofuku-ji Temple Nara' },
+              { name: '奈良公園（餵鹿）', query: 'Nara Park Japan' },
+              { name: '東大寺（大佛殿）', query: 'Todai-ji Temple Nara' },
+              { name: '春日大社（石燈籠參道）', query: 'Kasuga Taisha Shrine Nara' },
+              { name: '東向商店街（中谷堂／伴手禮）', query: 'Higashimuki Shopping Street Nara' }
             ]
           },
           {
-            time: '15:30-17:30',
-            name: 'LUCUA Osaka — GUNDAM HEAD LAB（先攻鋼彈與角色樓層）',
+            time: '13:00-14:30',
+            name: '奈良午餐：黑毛和牛／大和牛大餐（近鐵奈良站旁）',
+            query: 'Kintetsu-Nara Station',
+            category: 'food',
+            travelMode: 'walking',
+            note: '逛完神社公園後回到近鐵奈良站旁從容享用午餐。點擊下方按鈕查看 3 間精選餐廳與 Google Maps 位置。',
+            guide: {
+              buttonLabel: '查看 3 家黑毛和牛餐廳與地圖',
+              title: '近鐵奈良站周邊｜3 家黑毛和牛／大和牛推薦',
+              subtitle: '皆位於近鐵奈良站步行 5 分鐘內範圍，可依想吃的料理方式挑選',
+              sections: [
+                {
+                  heading: '精選 3 間餐廳推薦',
+                  items: [
+                    {
+                      badge: '燒肉專門｜近鐵奈良站步行 2–3 分鐘',
+                      badgeColor: 'bg-orange-50 text-orange-700 border-orange-200',
+                      title: '1. 焼肉 まるかつ（近鐵奈良站前店）',
+                      desc: '主打奈良在地頂級品牌牛「大和牛」（黑毛和牛），肉質細緻、油花分布均勻，並有划算的午間燒肉套餐。',
+                      query: '焼肉 まるかつ 近鉄奈良駅前店'
+                    },
+                    {
+                      badge: '鐵板燒／牛排｜較無油煙味',
+                      badgeColor: 'bg-rose-50 text-rose-700 border-rose-200',
+                      title: '2. 鐵板燒・大和牛排（一久 / 近鐵奈良站周邊名店）',
+                      desc: '適合想享受現煎 A5 黑毛和牛／大和牛儀式感的旅客，午間套餐性價比高，且衣服較不會沾上烤肉味，方便下午逛梅田。',
+                      query: '一久 近鉄奈良'
+                    },
+                    {
+                      badge: '壽喜燒／涮涮鍋｜冬季暖胃首選',
+                      badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
+                      title: '3. すき焼き・しゃぶしゃぶ（近鐵奈良站周邊和食）',
+                      desc: '1 月中旬奈良體感偏冷，逛完戶外神社與餵鹿後，來一鍋熱騰騰的黑毛和牛壽喜燒非常暖胃舒適。',
+                      query: '近鉄奈良 すき焼き 大和牛'
+                    }
+                  ]
+                }
+              ],
+              tips: [
+                '下午要前往梅田逛 LUCUA 與 Yodobashi，若介意衣服沾到油煙味，建議優先選擇鐵板燒／牛排或壽喜燒。',
+                '已預留 1 小時 30 分鐘用餐時間，可以吃得更從容，飯後還有 1 小時在奈良散步買甜點。'
+              ]
+            }
+          },
+          {
+            time: '14:30-15:30',
+            name: '奈良彈性加時：東向商店街・猿澤池・咖啡甜點',
+            query: 'Higashimuki Shopping Street Nara',
+            category: 'shop',
+            travelMode: 'transit',
+            note: '買大佛布丁／中谷堂現搗艾草麻糬，或散步去猿澤池拍照、喝杯咖啡；15:30 搭近鐵返回大阪梅田（約 45–55 分鐘）。',
+            subStops: [
+              { name: '東向商店街', query: 'Higashimuki Shopping Street Nara' },
+              { name: '猿澤池', query: 'Sarusawa Pond Nara' }
+            ]
+          },
+          {
+            time: '16:30-17:30',
+            name: 'LUCUA Osaka — GUNDAM HEAD LAB',
             query: 'LUCUA Osaka',
             category: 'event',
             travelMode: 'walking',
-            note: '先逛梅田車站旁的鋼彈與動漫角色樓層，注意是LUCUA SOUTH 10F不是本樓'
+            note: '濃縮為 1 小時，拍限定裝置與逛角色樓層；注意是 LUCUA SOUTH 10F 不是本樓。'
           },
           {
             time: '17:30-19:00',
@@ -653,15 +713,15 @@
             note: '視體力順路經過購物中心 HEP FIVE 外觀拍照'
           },
           {
-            time: '19:00-20:30',
-            name: '晚餐（LUCUA 餐飲樓層或往藍天大樓路上解決）',
+            time: '19:00-20:15',
+            name: '晚餐（LUCUA 餐飲樓層或周邊解決）',
             query: 'LUCUA Osaka Dining',
             category: 'food',
             travelMode: 'walking',
             note: '彈性選擇梅田周邊餐廳'
           },
           {
-            time: '20:30-21:45',
+            time: '20:15-21:30',
             name: '梅田藍天大樓空中庭園展望台 → 返回 KEI STAY NIPPOMBASHI',
             query: 'Umeda Sky Building',
             category: 'sight',
